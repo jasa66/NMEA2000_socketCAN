@@ -110,6 +110,7 @@ bool tNMEA2000_SocketCAN::CANOpen() {
 
 //*****************************************************************************
 bool tNMEA2000_SocketCAN::CANSendFrame(unsigned long id, unsigned char len, const unsigned char *buf, bool wait_sent) {
+  (void)wait_sent;
    struct can_frame frame_wr;
 
    frame_wr.can_id  = id | CAN_EFF_FLAG;
